@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>المكتبة الإلكترونية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2ec; --surface:#ffffff; --surface-2:#f6f8f4; --ink:#14231d; --muted:#5c6f66;
+    --line:#d9e2d8; --brand:#0c3b2e; --brand-2:#14532d; --brand-ink:#eaf4ec;
+    --gold:#b8862f; --gold-soft:#f3e5c8; --danger:#b3261e; --danger-bg:#fdecea;
+    --ok:#146c43; --ok-bg:#e6f4ec; --shadow:0 10px 30px rgba(12,59,46,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1512; --surface:#13211b; --surface-2:#182a22; --ink:#e8f0ea; --muted:#9db3a7;
+      --line:#24382e; --brand:#0e2a21; --brand-2:#1a5c40; --brand-ink:#eaf4ec;
+      --gold:#d9a94f; --gold-soft:#3a2f16; --danger:#f2b8b5; --danger-bg:#3a1d1b;
+      --ok:#7fd6a8; --ok-bg:#123324; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    line-height:1.7; padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  button,[role="button"],input,select{min-height:44px}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:2px; border-radius:6px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(184,134,47,.35), transparent 60%),
+      radial-gradient(700px 380px at 5% 110%, rgba(20,83,45,.55), transparent 60%),
+      linear-gradient(160deg, #0c3b2e 0%, #0a2e24 55%, #07231b 100%);
+    color:var(--brand-ink); position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:auto 0 0 0; height:120px; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23b8862f' stroke-opacity='.28'%3E%3Cpath d='M36 6 66 36 36 66 6 36Z'/%3E%3Ccircle cx='36' cy='36' r='12'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom / 72px 72px;
+    mask-image:linear-gradient(to top, black, transparent);
+    -webkit-mask-image:linear-gradient(to top, black, transparent);
+  }
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 6px; position:relative; z-index:1}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:700; font-size:1.05rem}
+  .brand .mark{
+    width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex:none;
+    background:rgba(255,255,255,.08); border:1px solid rgba(184,134,47,.55); color:#e9c877;
+  }
+  .btn{
+    border:1px solid transparent; border-radius:12px; padding:10px 18px; font-weight:600;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-ghost{background:rgba(255,255,255,.08); color:var(--brand-ink); border-color:rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-gold{background:var(--gold); color:#fff8ea}
+  .btn-gold:hover{filter:brightness(1.07)}
+  .btn-brand{background:var(--brand-2); color:#fff}
+  .btn-brand:hover{filter:brightness(1.1)}
+  .btn-line{background:var(--surface); color:var(--ink); border-color:var(--line)}
+  .btn-line:hover{border-color:var(--gold)}
+  .btn[disabled]{opacity:.55; cursor:wait}
+  .hero-main{padding:34px 0 54px; position:relative; z-index:1; max-width:760px}
+  .hero h1{
+    font-family:"Amiri", serif; font-weight:700; font-size:clamp(2.4rem, 7vw, 4rem);
+    line-height:1.25; margin:0 0 10px;
+  }
+  .hero h1 .accent{color:#e9c877}
+  .hero p.lead{margin:0 0 26px; font-size:1.08rem; color:#cfe0d4; max-width:34em}
+  .search{
+    display:flex; align-items:center; gap:10px; background:var(--surface); border-radius:16px; padding:8px;
+    box-shadow:var(--shadow); max-width:620px;
+  }
+  .search .btn{flex:none}
+  .search .field{flex:1; min-width:0; display:flex; align-items:center; gap:8px; padding:0 10px; color:var(--muted)}
+  .search input{
+    flex:1; border:0; background:transparent; color:var(--ink); font-size:1rem; min-width:0; min-height:44px;
+  }
+  .search input:focus{outline:none}
+  .search:focus-within{outline:3px solid var(--gold); outline-offset:2px}
+  .stats{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:24px; color:#cfe0d4; font-size:.95rem}
+  .stats b{color:#fff; font-size:1.15rem; font-variant-numeric:tabular-nums}
+
+  /* ---------- Admin bar ---------- */
+  .adminbar{
+    display:none; margin-top:18px; background:var(--gold-soft); color:var(--ink);
+    border:1px solid var(--gold); border-radius:14px; padding:12px 16px;
+    align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+  .adminbar.show{display:flex}
+  .adminbar .who{font-weight:600}
+  .adminbar .hint{color:var(--muted); font-size:.92rem}
+
+  /* ---------- Categories ---------- */
+  main{padding:30px 0 70px}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+  .section-head h2{font-family:"Amiri", serif; font-size:1.7rem; margin:0}
+  .section-head .count{color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:9px; margin-bottom:26px}
+  .chip{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 18px; font-weight:500; min-height:44px;
+  }
+  .chip:hover{border-color:var(--gold)}
+  .chip[aria-pressed="true"]{background:var(--brand-2); border-color:var(--brand-2); color:#fff}
+
+  /* ---------- Book grid ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:20px}
+  @media (max-width:560px){ .grid{grid-template-columns:1fr 1fr; gap:14px} }
+  @media (max-width:380px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(12,59,46,.05);
+  }
+  .cover{aspect-ratio:4/5; position:relative; background:var(--brand); overflow:hidden}
+  .cover img{width:100%; height:100%; object-fit:cover; display:block}
+  .cover-fallback{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; text-align:center; padding:20px; color:#eaf4ec;
+    background:
+      radial-gradient(320px 200px at 80% 0%, rgba(184,134,47,.4), transparent 60%),
+      linear-gradient(165deg, #14532d, #0c3b2e 70%);
+  }
+  .cover-fallback::before{
+    content:""; position:absolute; inset:12px; border:1px solid rgba(233,200,119,.5); border-radius:8px; pointer-events:none;
+  }
+  .cover-fallback .glyph{font-family:"Amiri", serif; font-size:3rem; line-height:1; color:#e9c877}
+  .cover-fallback .ctitle{font-family:"Amiri", serif; font-size:1.25rem; font-weight:700; line-height:1.5}
+  .cover-fallback .cauthor{font-size:.9rem; color:#cfe0d4}
+  .badges{position:absolute; top:10px; inset-inline-start:10px; display:flex; gap:6px; flex-wrap:wrap; z-index:2}
+  .badge{
+    font-size:.78rem; font-weight:600; border-radius:999px; padding:3px 11px;
+    background:rgba(7,35,27,.82); color:#eaf4ec; backdrop-filter:blur(4px);
+  }
+  .badge.gold{background:var(--gold); color:#fff8ea}
+  .badge.draft{background:var(--danger); color:#fff}
+  .card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:5px; flex:1}
+  .card-body h3{margin:0; font-family:"Amiri", serif; font-size:1.3rem; line-height:1.45}
+  .card-body .author{color:var(--muted); font-size:.95rem}
+  .card-body .desc{
+    color:var(--muted); font-size:.93rem; margin:4px 0 0;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .card-actions{margin-top:auto; padding-top:14px; display:flex; gap:9px}
+  .card-actions .btn{flex:1; padding:10px 8px}
+
+  /* ---------- States ---------- */
+  .state{
+    background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius);
+    padding:52px 24px; text-align:center; color:var(--muted);
+  }
+  .state .icon{color:var(--gold); margin-bottom:12px}
+  .state h3{margin:0 0 8px; color:var(--ink); font-family:"Amiri", serif; font-size:1.5rem}
+  .state p{margin:0 auto 20px; max-width:34em}
+  .state.error{border-color:var(--danger); background:var(--danger-bg)}
+  .skeleton{border-radius:var(--radius); background:var(--surface); border:1px solid var(--line); overflow:hidden}
+  .skeleton .sk-cover{aspect-ratio:4/5; background:linear-gradient(100deg, var(--surface-2) 40%, var(--line) 50%, var(--surface-2) 60%); background-size:200% 100%; animation:shimmer 1.4s infinite}
+  .skeleton .sk-line{height:14px; margin:16px 18px; border-radius:7px; background:var(--surface-2)}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  @media (prefers-reduced-motion: reduce){
+    .skeleton .sk-cover{animation:none} html{scroll-behavior:auto} .btn{transition:none}
+  }
+
+  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:.93rem; text-align:center}
+  footer .f-title{font-family:"Amiri", serif; font-size:1.15rem; color:var(--ink)}
+
+  /* ---------- Modal / drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(5,20,15,.6); backdrop-filter:blur(3px);
+    display:none; align-items:flex-end; justify-content:center; z-index:50; padding:0;
+  }
+  .overlay.open{display:flex}
+  @media (min-width:720px){ .overlay{align-items:center; padding:24px} }
+  .sheet{
+    background:var(--surface); color:var(--ink); width:100%; max-width:640px; max-height:92dvh; overflow:auto;
+    border-radius:22px 22px 0 0; padding:26px 24px calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    box-shadow:var(--shadow);
+  }
+  @media (min-width:720px){ .sheet{border-radius:22px; padding-bottom:26px} }
+  .sheet-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:6px}
+  .sheet h2{font-family:"Amiri", serif; font-size:1.65rem; margin:0; line-height:1.4}
+  .icon-btn{
+    flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--line);
+    background:var(--surface-2); color:var(--ink); display:grid; place-items:center; font-size:1.1rem;
+  }
+  .book-detail{display:grid; grid-template-columns:150px 1fr; gap:20px; margin:14px 0}
+  @media (max-width:520px){ .book-detail{grid-template-columns:110px 1fr; gap:14px} }
+  .book-detail .cover{border-radius:12px}
+  .meta{list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:.97rem}
+  .meta b{color:var(--muted); font-weight:500; margin-inline-end:6px}
+  .sheet .desc-full{color:var(--muted); margin:6px 0 20px; white-space:pre-line}
+  .sheet-actions{display:flex; gap:10px; flex-wrap:wrap}
+  .sheet-actions .btn{flex:1; min-width:150px}
+  form .field-row{margin-bottom:16px}
+  form label{display:block; font-weight:600; margin-bottom:7px}
+  form input[type="email"], form input[type="password"]{
+    width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface-2);
+    color:var(--ink); padding:12px 14px; font-size:1rem;
+  }
+  form input:focus{outline:3px solid var(--gold); outline-offset:1px; border-color:var(--gold)}
+  .form-note{color:var(--muted); font-size:.93rem; margin:0 0 18px}
+  .form-error{display:none; background:var(--danger-bg); color:var(--danger); border-radius:12px; padding:11px 14px; margin-bottom:16px; font-weight:500}
+  .form-error.show{display:block}
+  .form-ok{display:none; background:var(--ok-bg); color:var(--ok); border-radius:12px; padding:11px 14px; margin-bottom:16px; font-weight:500}
+  .form-ok.show{display:block}
+  .link-btn{background:none; border:0; color:var(--brand-2); font-weight:600; padding:10px 6px; min-height:44px}
+  @media (prefers-color-scheme: dark){ .link-btn{color:var(--gold)} }
+  .center{text-align:center}
+
+  /* ---------- Recovery screen ---------- */
+  .recovery{display:none; min-height:100dvh; align-items:center; justify-content:center; padding:24px 18px}
+  .recovery.show{display:flex}
+  .recovery-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow);
+    max-width:460px; width:100%; padding:34px 28px;
+  }
+  .recovery-card .mark{
+    width:56px; height:56px; border-radius:16px; display:grid; place-items:center; margin-bottom:16px;
+    background:var(--brand); color:#e9c877;
+  }
+  .recovery-card h1{font-family:"Amiri", serif; font-size:1.9rem; margin:0 0 8px; line-height:1.4}
+  .recovery-card p{color:var(--muted); margin:0 0 22px}
+
+  .toast{
+    position:fixed; inset-inline:18px; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    margin:0 auto; max-width:520px; z-index:80; display:none;
+    background:var(--brand); color:#eaf4ec; border:1px solid rgba(233,200,119,.5);
+    border-radius:14px; padding:14px 18px; box-shadow:var(--shadow); font-weight:500; text-align:center;
+  }
+  .toast.show{display:block}
+  .toast.error{background:var(--danger); color:#fff; border-color:transparent}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ======== Recovery (password reset) screen ======== -->
+<section class="recovery" id="recoveryScreen" aria-labelledby="recoveryTitle">
+  <div class="recovery-card">
+    <div class="mark" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h1 id="recoveryTitle">وضع كلمة مرور جديدة</h1>
+    <p id="recoveryIntro">وصلت من رابط إعادة التعيين. اكتب كلمة المرور الجديدة لحساب الأدمن ثم أكّدها.</p>
+    <div class="form-error" id="recoveryError" role="alert"></div>
+    <div class="form-ok" id="recoveryOk" role="status"></div>
+    <form id="recoveryForm">
+      <div class="field-row">
+        <label for="newPassword">كلمة المرور الجديدة</label>
+        <input type="password" id="newPassword" autocomplete="new-password" required minlength="6" placeholder="٦ أحرف على الأقل">
+      </div>
+      <div class="field-row">
+        <label for="confirmPassword">تأكيد كلمة المرور</label>
+        <input type="password" id="confirmPassword" autocomplete="new-password" required minlength="6" placeholder="أعد كتابتها">
+      </div>
+      <button type="submit" class="btn btn-brand" id="recoverySubmit" style="width:100%">حفظ كلمة المرور الجديدة</button>
+    </form>
+    <p class="center" style="margin:16px 0 0">
+      <button type="button" class="link-btn" id="recoveryBack">العودة إلى المكتبة</button>
+    </p>
+  </div>
+</section>
+
+<div id="appScreen">
+  <!-- ======== Hero ======== -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          المكتبة الإلكترونية
+        </div>
+        <button type="button" class="btn btn-ghost" id="loginOpenBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          دخول الأدمن
+        </button>
+      </div>
+      <div class="hero-main">
+        <h1>كتبٌ عربية خالدة،<br><span class="accent">بين يديك أينما كنت</span></h1>
+        <p class="lead">تصفّح رفوف المكتبة، ابحث بالعنوان أو المؤلف، واقرأ الكتاب أو نزّله بصيغة PDF.</p>
+        <form class="search" id="searchForm" role="search">
+          <div class="field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <label class="sr-only" for="searchInput">ابحث بالعنوان أو المؤلف</label>
+            <input type="search" id="searchInput" placeholder="ابحث بالعنوان أو المؤلف…" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-gold">بحث</button>
+        </form>
+        <div class="stats" aria-live="polite">
+          <span><b id="statBooks">6</b> كتاب منشور</span>
+          <span><b id="statCategories">8</b> تصنيف</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="adminbar" id="adminBar">
+      <div>
+        <span class="who" id="adminWho"></span>
+        <div class="hint">أنت مسجّل كأدمن: ترى أيضاً الكتب غير المنشورة، ويمكنك نشرها من بطاقة كل كتاب.</div>
+      </div>
+      <button type="button" class="btn btn-line" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+
+    <div class="section-head" style="margin-top:26px">
+      <h2>تصفّح حسب التصنيف</h2>
+    </div>
+    <div class="chips" id="categoryChips" role="group" aria-label="تصنيفات الكتب">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">كل الكتب</button>
+      <button type="button" class="chip" data-cat="3" aria-pressed="false">الأدب والروايات</button>
+      <button type="button" class="chip" data-cat="8" aria-pressed="false">الأطفال</button>
+      <button type="button" class="chip" data-cat="2" aria-pressed="false">التاريخ</button>
+      <button type="button" class="chip" data-cat="7" aria-pressed="false">التعليم</button>
+      <button type="button" class="chip" data-cat="5" aria-pressed="false">التقنية</button>
+      <button type="button" class="chip" data-cat="6" aria-pressed="false">التنمية البشرية</button>
+      <button type="button" class="chip" data-cat="4" aria-pressed="false">الدين والثقافة</button>
+      <button type="button" class="chip" data-cat="1" aria-pressed="false">العلوم</button>
+    </div>
+
+    <div class="section-head">
+      <h2 id="booksHeading">الكتب</h2>
+      <span class="count" id="booksCount">6 كتاب</span>
+    </div>
+    <div id="booksArea">
+    <div class="grid">
+      <article class="card">
+        <div class="cover"><div class="badges"><span class="badge gold">مجاني</span></div><div class="cover-fallback"><div class="glyph" aria-hidden="true">ا</div><div class="ctitle">البخلاء</div><div class="cauthor">الجاحظ</div></div></div>
+        <div class="card-body">
+          <h3>البخلاء</h3>
+          <div class="author">الجاحظ · الأدب والروايات</div>
+          <p class="desc">نوادر وحكايات البخلاء بأسلوب الجاحظ الساخر.</p>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/al-bukhala-al-jahiz.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL2FsLWJ1a2hhbGEtYWwtamFoaXoucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg3OSwiZXhwIjoxODI5OTQ1ODc5fQ.9NX4qKuJhcSmhGR9BRAvbAj2JQLqEMhKVgHJuX-zOYjqAaVM9_lVdXGH4PlFwcp3KM-8rrrfcKHIhiusBs0uxA" target="_blank" rel="noopener">قراءة PDF</a>
+            <button type="button" class="btn btn-brand" data-open="4">التفاصيل</button>
+          </div>
+        </div></article>
+      <article class="card">
+        <div class="cover"><div class="badges"><span class="badge gold">مجاني</span></div><div class="cover-fallback"><div class="glyph" aria-hidden="true">ح</div><div class="ctitle">حي بن يقظان</div><div class="cauthor">ابن طفيل</div></div></div>
+        <div class="card-body">
+          <h3>حي بن يقظان</h3>
+          <div class="author">ابن طفيل · الأدب والروايات</div>
+          <p class="desc">قصة فلسفية عربية كلاسيكية عن المعرفة والإنسان والطبيعة.</p>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/hayy-ibn-yaqzan.pdf.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL2hheXktaWJuLXlhcXphbi5wZGYucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg4MCwiZXhwIjoxODI5OTQ1ODgwfQ.MgLQU6R9I0EwjMWLISHX__yXqAZdkMYBqsULc85F0OuWYE8pkJhIqqtu1K23lukrSCQrKW45x2seIH2wGg0iDw" target="_blank" rel="noopener">قراءة PDF</a>
+            <button type="button" class="btn btn-brand" data-open="1">التفاصيل</button>
+          </div>
+        </div></article>
+      <article class="card">
+        <div class="cover"><div class="badges"><span class="badge gold">مجاني</span></div><div class="cover-fallback"><div class="glyph" aria-hidden="true">ر</div><div class="ctitle">رسالة الغفران</div><div class="cauthor">أبو العلاء المعري</div></div></div>
+        <div class="card-body">
+          <h3>رسالة الغفران</h3>
+          <div class="author">أبو العلاء المعري · الأدب والروايات</div>
+          <p class="desc">رحلة خيالية في العالم الآخر بأسلوب أدبي فلسفي.</p>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/risalat-al-ghufran.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL3Jpc2FsYXQtYWwtZ2h1ZnJhbi5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4NDA5ODgwLCJleHAiOjE4Mjk5NDU4ODB9.cNo0l-NiypttvdkVVDVzngni-bvv_4aoVDoOWsXbDTQaovjaiXLwcdxpZt917FWhwppDBktDhXRjlybzau93Mw" target="_blank" rel="noopener">قراءة PDF</a>
+            <button type="button" class="btn btn-brand" data-open="3">التفاصيل</button>
+          </div>
+        </div></article>
+      <article class="card">
+        <div class="cover"><div class="badges"><span class="badge gold">مجاني</span></div><div class="cover-fallback"><div class="glyph" aria-hidden="true">ك</div><div class="ctitle">كليلة ودمنة</div><div class="cauthor">عبد الله بن المقفع</div></div></div>
+        <div class="card-body">
+          <h3>كليلة ودمنة</h3>
+          <div class="author">عبد الله بن المقفع · الأدب والروايات</div>
+          <p class="desc">حكايات على ألسنة الحيوان في الحكمة والسياسة والأخلاق.</p>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/kalila-wa-dimna.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL2thbGlsYS13YS1kaW1uYS5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4NDA5ODgxLCJleHAiOjE4Mjk5NDU4ODF9.yGEcPq-g6wudR2U8P_QyNZCWfAki2uYM5JseHT6REx2tJWe5Ao9CIKh870XW2zEfqyPcK3zs8s8YeccJWlk7Sg" target="_blank" rel="noopener">قراءة PDF</a>
+            <button type="button" class="btn btn-brand" data-open="2">التفاصيل</button>
+          </div>
+        </div></article>
+      <article class="card">
+        <div class="cover"><div class="badges"><span class="badge gold">مجاني</span></div><div class="cover-fallback"><div class="glyph" aria-hidden="true">م</div><div class="ctitle">مقدمة ابن خلدون - الجزء الأول</div><div class="cauthor">عبد الرحمن بن خلدون</div></div></div>
+        <div class="card-body">
+          <h3>مقدمة ابن خلدون - الجزء الأول</h3>
+          <div class="author">عبد الرحمن بن خلدون · التاريخ</div>
+          <p class="desc">مقدمة التاريخ الشهيرة في العمران والمجتمع والدولة، الجزء الأول.</p>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/muqaddimah-part1.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL211cWFkZGltYWgtcGFydDEucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg4MywiZXhwIjoxODI5OTQ1ODgzfQ.5qtBWq11Ln5w-5T577ZxS46CTgprOtKVRD07jw66CQDi10Tq86TK-Rs-f246G1YOdalS8sS1NadG1WkXnhxBmw" target="_blank" rel="noopener">قراءة PDF</a>
+            <button type="button" class="btn btn-brand" data-open="5">التفاصيل</button>
+          </div>
+        </div></article>
+      <article class="card">
+        <div class="cover"><div class="badges"><span class="badge gold">مجاني</span></div><div class="cover-fallback"><div class="glyph" aria-hidden="true">م</div><div class="ctitle">مقدمة ابن خلدون - الجزء الثاني</div><div class="cauthor">عبد الرحمن بن خلدون</div></div></div>
+        <div class="card-body">
+          <h3>مقدمة ابن خلدون - الجزء الثاني</h3>
+          <div class="author">عبد الرحمن بن خلدون · التاريخ</div>
+          <p class="desc">مقدمة التاريخ الشهيرة في العمران والمجتمع والدولة، الجزء الثاني.</p>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/muqaddimah-part2.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL211cWFkZGltYWgtcGFydDIucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg4MywiZXhwIjoxODI5OTQ1ODgzfQ.wuzE8gz3KjeAWwIiXxTSx5yxcn48OaPXJiKkSnU51b3CxmNdznOwgjw2wlqPAx-xzMRAxRigVJ-FCVn2ti8CuA" target="_blank" rel="noopener">قراءة PDF</a>
+            <button type="button" class="btn btn-brand" data-open="6">التفاصيل</button>
+          </div>
+        </div></article>
+    </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="f-title">المكتبة الإلكترونية</div>
+      <div>كتب تراثية وكلاسيكية من مصادر مشروعة، للقراءة والتنزيل.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======== Book detail sheet ======== -->
+<div class="overlay" id="bookOverlay" role="dialog" aria-modal="true" aria-labelledby="bookSheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="bookSheetTitle"></h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <div class="book-detail">
+      <div class="cover" id="bookSheetCover"></div>
+      <ul class="meta" id="bookSheetMeta"></ul>
+    </div>
+    <p class="desc-full" id="bookSheetDesc"></p>
+    <div class="sheet-actions" id="bookSheetActions"></div>
+  </div>
+</div>
+
+<!-- ======== Login sheet ======== -->
+<div class="overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="sheet" style="max-width:460px">
+    <div class="sheet-head">
+      <h2 id="loginTitle">دخول الأدمن</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <p class="form-note">سجّل الدخول ببريد الأدمن وكلمة المرور لإدارة كتب المكتبة ونشرها.</p>
+    <div class="form-error" id="loginError" role="alert"></div>
+    <div class="form-ok" id="loginOk" role="status"></div>
+    <form id="loginForm">
+      <div class="field-row">
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" autocomplete="username" required placeholder="name@example.com" dir="ltr" style="text-align:left">
+      </div>
+      <div class="field-row">
+        <label for="loginPassword">كلمة المرور</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-brand" id="loginSubmit" style="width:100%">تسجيل الدخول</button>
+    </form>
+    <p class="center" style="margin:10px 0 0">
+      <button type="button" class="link-btn" id="forgotBtn">نسيت كلمة المرور؟ أرسل رابط إعادة التعيين</button>
+    </p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== Supabase project (publishable key; RLS governs access) ===== */
+  var SUPABASE_URL = "https://anuoaytuioujdouknesc.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dyywriN8406bBu8JkFMv4Q_1EGglFU-";
+  var BUCKET = "book-files";
+
+  /* Baked snapshot of the published shelves (28 Dec 2026). It is also
+     pre-rendered into the HTML above (counts, category chips, book cards
+     with their signed reading links), so the shelves are on screen
+     immediately — before any script or network — even when the page is
+     opened as a local file (file://, e.g. downloaded into Opera) or the
+     live fetch is refused. A live refresh only ever replaces the snapshot
+     with non-empty live data; it never clears it. Signed reading links are
+     for the free, published books only. */
+  var SNAPSHOT = {
+  "categories": [
+    {
+      "id": 3,
+      "name": "الأدب والروايات",
+      "description": "الروايات والقصص والأدب"
+    },
+    {
+      "id": 8,
+      "name": "الأطفال",
+      "description": "قصص وكتب الأطفال"
+    },
+    {
+      "id": 2,
+      "name": "التاريخ",
+      "description": "كتب التاريخ والحضارات"
+    },
+    {
+      "id": 7,
+      "name": "التعليم",
+      "description": "الكتب والمراجع التعليمية"
+    },
+    {
+      "id": 5,
+      "name": "التقنية",
+      "description": "الحاسوب والبرمجة والتكنولوجيا"
+    },
+    {
+      "id": 6,
+      "name": "التنمية البشرية",
+      "description": "تطوير الذات والمهارات"
+    },
+    {
+      "id": 4,
+      "name": "الدين والثقافة",
+      "description": "كتب الثقافة والمعرفة الدينية"
+    },
+    {
+      "id": 1,
+      "name": "العلوم",
+      "description": "كتب العلوم والمعرفة"
+    }
+  ],
+  "books": [
+    {
+      "id": 4,
+      "title": "البخلاء",
+      "author": "الجاحظ",
+      "description": "نوادر وحكايات البخلاء بأسلوب الجاحظ الساخر.",
+      "cover_path": null,
+      "file_path": "al-bukhala-al-jahiz.pdf",
+      "category_id": 3,
+      "access_level": "public",
+      "price": 0.0,
+      "is_published": true,
+      "signed_url": "https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/al-bukhala-al-jahiz.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL2FsLWJ1a2hhbGEtYWwtamFoaXoucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg3OSwiZXhwIjoxODI5OTQ1ODc5fQ.9NX4qKuJhcSmhGR9BRAvbAj2JQLqEMhKVgHJuX-zOYjqAaVM9_lVdXGH4PlFwcp3KM-8rrrfcKHIhiusBs0uxA"
+    },
+    {
+      "id": 1,
+      "title": "حي بن يقظان",
+      "author": "ابن طفيل",
+      "description": "قصة فلسفية عربية كلاسيكية عن المعرفة والإنسان والطبيعة.",
+      "cover_path": null,
+      "file_path": "hayy-ibn-yaqzan.pdf.pdf",
+      "category_id": 3,
+      "access_level": "public",
+      "price": 0.0,
+      "is_published": true,
+      "signed_url": "https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/hayy-ibn-yaqzan.pdf.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL2hheXktaWJuLXlhcXphbi5wZGYucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg4MCwiZXhwIjoxODI5OTQ1ODgwfQ.MgLQU6R9I0EwjMWLISHX__yXqAZdkMYBqsULc85F0OuWYE8pkJhIqqtu1K23lukrSCQrKW45x2seIH2wGg0iDw"
+    },
+    {
+      "id": 3,
+      "title": "رسالة الغفران",
+      "author": "أبو العلاء المعري",
+      "description": "رحلة خيالية في العالم الآخر بأسلوب أدبي فلسفي.",
+      "cover_path": null,
+      "file_path": "risalat-al-ghufran.pdf",
+      "category_id": 3,
+      "access_level": "public",
+      "price": 0.0,
+      "is_published": true,
+      "signed_url": "https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/risalat-al-ghufran.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL3Jpc2FsYXQtYWwtZ2h1ZnJhbi5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4NDA5ODgwLCJleHAiOjE4Mjk5NDU4ODB9.cNo0l-NiypttvdkVVDVzngni-bvv_4aoVDoOWsXbDTQaovjaiXLwcdxpZt917FWhwppDBktDhXRjlybzau93Mw"
+    },
+    {
+      "id": 2,
+      "title": "كليلة ودمنة",
+      "author": "عبد الله بن المقفع",
+      "description": "حكايات على ألسنة الحيوان في الحكمة والسياسة والأخلاق.",
+      "cover_path": null,
+      "file_path": "kalila-wa-dimna.pdf",
+      "category_id": 3,
+      "access_level": "public",
+      "price": 0.0,
+      "is_published": true,
+      "signed_url": "https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/kalila-wa-dimna.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL2thbGlsYS13YS1kaW1uYS5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4NDA5ODgxLCJleHAiOjE4Mjk5NDU4ODF9.yGEcPq-g6wudR2U8P_QyNZCWfAki2uYM5JseHT6REx2tJWe5Ao9CIKh870XW2zEfqyPcK3zs8s8YeccJWlk7Sg"
+    },
+    {
+      "id": 5,
+      "title": "مقدمة ابن خلدون - الجزء الأول",
+      "author": "عبد الرحمن بن خلدون",
+      "description": "مقدمة التاريخ الشهيرة في العمران والمجتمع والدولة، الجزء الأول.",
+      "cover_path": null,
+      "file_path": "muqaddimah-part1.pdf",
+      "category_id": 2,
+      "access_level": "public",
+      "price": 0.0,
+      "is_published": true,
+      "signed_url": "https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/muqaddimah-part1.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL211cWFkZGltYWgtcGFydDEucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg4MywiZXhwIjoxODI5OTQ1ODgzfQ.5qtBWq11Ln5w-5T577ZxS46CTgprOtKVRD07jw66CQDi10Tq86TK-Rs-f246G1YOdalS8sS1NadG1WkXnhxBmw"
+    },
+    {
+      "id": 6,
+      "title": "مقدمة ابن خلدون - الجزء الثاني",
+      "author": "عبد الرحمن بن خلدون",
+      "description": "مقدمة التاريخ الشهيرة في العمران والمجتمع والدولة، الجزء الثاني.",
+      "cover_path": null,
+      "file_path": "muqaddimah-part2.pdf",
+      "category_id": 2,
+      "access_level": "public",
+      "price": 0.0,
+      "is_published": true,
+      "signed_url": "https://anuoaytuioujdouknesc.supabase.co/storage/v1/object/sign/book-files/muqaddimah-part2.pdf?token=eyJraWQiOiJmOGU2NzgwOC03ZmJlLTQ3MGEtODc0MC1iOGZhYTA1ODdhZDAiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJib29rLWZpbGVzL211cWFkZGltYWgtcGFydDIucGRmIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODQwOTg4MywiZXhwIjoxODI5OTQ1ODgzfQ.wuzE8gz3KjeAWwIiXxTSx5yxcn48OaPXJiKkSnU51b3CxmNdznOwgjw2wlqPAx-xzMRAxRigVJ-FCVn2ti8CuA"
+    }
+  ]
+};
+
+  var state = {
+    categories: JSON.parse(JSON.stringify(SNAPSHOT.categories)),
+    books: JSON.parse(JSON.stringify(SNAPSHOT.books)),
+    activeCategory: "all",
+    query: "",
+    session: null,      // { access_token, user } — memory only, never persisted
+    loading: false,
+    loadError: null
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function authHeaders(){
+    /* Publishable keys go in apikey only; Authorization carries the signed-in
+       user's JWT when there is one, and is omitted for anonymous reads. */
+    var h = { "apikey": SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" };
+    if (state.session) h["Authorization"] = "Bearer " + state.session.access_token;
+    return h;
+  }
+  var toastTimer = null;
+  function toast(msg, isError){
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast show" + (isError ? " error" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.className = "toast"; }, 4200);
+  }
+
+  /* ================= Data ================= */
+  function apiErrorMessage(status, body){
+    var msg = "";
+    try { var j = JSON.parse(body); msg = j.message || j.msg || j.error_description || j.error || ""; } catch(e){}
+    if (status === 401 || /invalid api key/i.test(msg)) return "مفتاح الاتصال بالمكتبة غير صالح حالياً. يحتاج الأدمن إلى تحديث المفتاح القابل للنشر (Publishable) من إعدادات مشروع Supabase.";
+    if (status === 400 && /invalid login credentials/i.test(msg)) return "البريد أو كلمة المرور غير صحيحة.";
+    if (/email not confirmed/i.test(msg)) return "هذا البريد لم يُؤكَّد بعد.";
+    if (msg) return msg;
+    return "حدث خطأ غير متوقع (رمز " + status + ").";
+  }
+
+  function friendlyError(err, fallback){
+    if (err && err.message && !/failed to fetch|networkerror|load failed/i.test(err.message)) return err.message;
+    return fallback;
+  }
+  function fetchCategories(){
+    return fetch(SUPABASE_URL + "/rest/v1/categories?select=id,name,description&order=name.asc", { headers: authHeaders() })
+      .then(function(r){ return r.text().then(function(t){ if(!r.ok) throw new Error(apiErrorMessage(r.status, t)); return JSON.parse(t); }); });
+  }
+  function fetchBooks(){
+    var cols = "id,title,author,description,cover_path,file_path,category_id,access_level,price,is_published";
+    var url = SUPABASE_URL + "/rest/v1/books?select=" + cols + "&order=title.asc";
+    if (!state.session) url += "&is_published=eq.true&access_level=eq.public";
+    return fetch(url, { headers: authHeaders() })
+      .then(function(r){ return r.text().then(function(t){ if(!r.ok) throw new Error(apiErrorMessage(r.status, t)); return JSON.parse(t); }); });
+  }
+
+  function restoreSnapshot(){
+    state.categories = JSON.parse(JSON.stringify(SNAPSHOT.categories));
+    state.books = JSON.parse(JSON.stringify(SNAPSHOT.books));
+    state.loadError = null; state.loading = false;
+  }
+
+  function loadLibrary(){
+    /* The snapshot is already pre-rendered in the HTML; re-render it (or
+       whatever is on the shelves) synchronously before any live fetch, so
+       the counts, chips and cards are never blank while waiting. */
+    if (!state.books.length) restoreSnapshot();
+    state.loading = false; state.loadError = null;
+    renderAll();
+
+    /* Opened as a downloaded local file (file:// in Opera) or offline:
+       keep the snapshot as-is instead of attempting a fetch that the
+       browser will refuse. A signed-in admin still refreshes live. */
+    var isLocalFile = window.location && window.location.protocol === "file:";
+    var isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+    if (!state.session && (isLocalFile || isOffline)) return Promise.resolve();
+
+    return Promise.all([fetchCategories(), fetchBooks()])
+      .then(function(res){
+        /* Replace only with non-empty live data. An empty result (e.g.
+           row-level security answering anonymously with no rows) must not
+           wipe the snapshot shelves into an empty state. */
+        if (res[0] && res[0].length) state.categories = res[0];
+        if (res[1] && res[1].length) {
+          state.books = res[1].map(function(b){
+            SNAPSHOT.books.forEach(function(sb){
+              if (String(sb.id) === String(b.id) && sb.signed_url) b.signed_url = sb.signed_url;
+            });
+            return b;
+          });
+        }
+        state.loading = false; state.loadError = null;
+        renderAll();
+      })
+      .catch(function(){
+        /* Live refresh refused (in-app webview, file://, no network):
+           keep the snapshot shelves exactly as they are — never an error
+           screen, never blank counts. */
+        if (!state.books.length) restoreSnapshot();
+        state.loading = false; state.loadError = null;
+        renderAll();
+      });
+  }
+
+  /* ================= Rendering ================= */
+  function categoryName(id){
+    for (var i = 0; i < state.categories.length; i++)
+      if (String(state.categories[i].id) === String(id)) return state.categories[i].name;
+    return "";
+  }
+  function visibleBooks(){
+    var q = state.query.trim().toLowerCase();
+    return state.books.filter(function(b){
+      if (state.activeCategory !== "all" && String(b.category_id) !== String(state.activeCategory)) return false;
+      if (!q) return true;
+      return (b.title || "").toLowerCase().indexOf(q) !== -1 ||
+             (b.author || "").toLowerCase().indexOf(q) !== -1;
+    });
+  }
+  function isFree(b){ return !b.price || Number(b.price) === 0; }
+  function priceLabel(b){
+    if (isFree(b)) return "مجاني";
+    return Number(b.price).toLocaleString("ar-EG") + " ر.س";
+  }
+  function coverHTML(b){
+    var fallback =
+      '<div class="cover-fallback">' +
+        '<div class="glyph" aria-hidden="true">' + esc((b.title || "ك").trim().charAt(0)) + '</div>' +
+        '<div class="ctitle">' + esc(b.title) + '</div>' +
+        '<div class="cauthor">' + esc(b.author || "") + '</div>' +
+      '</div>';
+    if (b.cover_path) {
+      var src = /^https?:\/\//i.test(b.cover_path)
+        ? b.cover_path
+        : SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + b.cover_path.split("/").map(encodeURIComponent).join("/");
+      return fallback + '<img src="' + esc(src) + '" alt="غلاف كتاب ' + esc(b.title) + '" loading="lazy" onerror="this.remove()">';
+    }
+    return fallback;
+  }
+  function badgesHTML(b){
+    var out = '<span class="badge gold">' + esc(priceLabel(b)) + '</span>';
+    if (b.access_level && b.access_level !== "public") out += '<span class="badge">' + esc(b.access_level) + '</span>';
+    if (!b.is_published) out += '<span class="badge draft">غير منشور</span>';
+    return '<div class="badges">' + out + '</div>';
+  }
+
+  function renderChips(){
+    var box = $("categoryChips");
+    var html = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.activeCategory === "all") + '">كل الكتب</button>';
+    state.categories.forEach(function(c){
+      html += '<button type="button" class="chip" data-cat="' + esc(c.id) + '" aria-pressed="' +
+        (String(state.activeCategory) === String(c.id)) + '">' + esc(c.name) + '</button>';
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".chip"), function(chip){
+      chip.addEventListener("click", function(){
+        state.activeCategory = chip.getAttribute("data-cat");
+        renderChips(); renderBooks();
+      });
+    });
+  }
+
+  function renderBooks(){
+    var area = $("booksArea");
+    var published = state.books.filter(function(b){ return b.is_published; }).length;
+    $("statBooks").textContent = String(published);
+    $("statCategories").textContent = String(state.categories.length);
+
+    if (state.loading) {
+      $("booksCount").textContent = "";
+      var sk = "";
+      for (var i = 0; i < 4; i++) sk += '<div class="skeleton"><div class="sk-cover"></div><div class="sk-line"></div><div class="sk-line" style="width:55%"></div></div>';
+      area.innerHTML = '<div class="grid" aria-label="جارٍ تحميل الكتب">' + sk + '</div>';
+      return;
+    }
+    if (state.loadError) {
+      $("booksCount").textContent = "";
+      area.innerHTML =
+        '<div class="state error" role="alert">' +
+          '<div class="icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></div>' +
+          '<h3>تعذّر تحميل رفوف المكتبة</h3>' +
+          '<p>' + esc(state.loadError) + '</p>' +
+          '<button type="button" class="btn btn-brand" id="retryBtn">إعادة المحاولة</button>' +
+        '</div>';
+      $("retryBtn").addEventListener("click", loadLibrary);
+      return;
+    }
+
+    var list = visibleBooks();
+    $("booksCount").textContent = list.length ? (list.length + " كتاب") : "";
+
+    if (!state.books.length) {
+      area.innerHTML =
+        '<div class="state">' +
+          '<div class="icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>' +
+          '<h3>لا توجد كتب منشورة بعد</h3>' +
+          '<p>الرفوف تُجهَّز الآن، وستظهر الكتب هنا فور نشرها. إن كنت الأدمن، سجّل الدخول من زر «دخول الأدمن» في الأعلى لعرض الكتب ونشرها.</p>' +
+        '</div>';
+      return;
+    }
+    if (!list.length) {
+      area.innerHTML =
+        '<div class="state">' +
+          '<h3>لا نتائج مطابقة</h3>' +
+          '<p>لم نجد كتاباً يطابق بحثك أو التصنيف المختار. جرّب كلمة أخرى أو اختر «كل الكتب».</p>' +
+          '<button type="button" class="btn btn-line" id="clearFiltersBtn">مسح البحث والتصنيف</button>' +
+        '</div>';
+      $("clearFiltersBtn").addEventListener("click", function(){
+        state.query = ""; $("searchInput").value = ""; state.activeCategory = "all";
+        renderChips(); renderBooks();
+      });
+      return;
+    }
+
+    area.innerHTML = '<div class="grid">' + list.map(function(b){
+      return '<article class="card">' +
+        '<div class="cover">' + badgesHTML(b) + coverHTML(b) + '</div>' +
+        '<div class="card-body">' +
+          '<h3>' + esc(b.title) + '</h3>' +
+          '<div class="author">' + esc(b.author || "مؤلف غير مذكور") +
+            (categoryName(b.category_id) ? ' · ' + esc(categoryName(b.category_id)) : '') + '</div>' +
+          (b.description ? '<p class="desc">' + esc(b.description) + '</p>' : '') +
+          '<div class="card-actions">' +
+            (b.signed_url
+              ? '<a class="btn btn-gold" href="' + esc(b.signed_url) + '" target="_blank" rel="noopener">قراءة PDF</a>'
+              : '') +
+            '<button type="button" class="btn btn-brand" data-open="' + esc(b.id) + '">التفاصيل</button>' +
+          '</div>' +
+        '</div></article>';
+    }).join("") + '</div>';
+
+    Array.prototype.forEach.call(area.querySelectorAll("[data-open]"), function(btn){
+      btn.addEventListener("click", function(){ openBook(btn.getAttribute("data-open")); });
+    });
+  }
+
+  function renderAll(){ renderChips(); renderBooks(); }
+
+  /* ================= Book sheet + file access ================= */
+  var currentBook = null;
+  function openOverlay(id){ $(id).classList.add("open"); }
+  function closeOverlay(el){ el.classList.remove("open"); }
+  Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function(ov){
+    ov.addEventListener("click", function(e){ if (e.target === ov) closeOverlay(ov); });
+    Array.prototype.forEach.call(ov.querySelectorAll("[data-close]"), function(b){
+      b.addEventListener("click", function(){ closeOverlay(ov); });
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") Array.prototype.forEach.call(document.querySelectorAll(".overlay.open"), closeOverlay);
+  });
+
+  function openBook(id){
+    var b = null;
+    state.books.forEach(function(x){ if (String(x.id) === String(id)) b = x; });
+    if (!b) return;
+    currentBook = b;
+    $("bookSheetTitle").textContent = b.title || "";
+    $("bookSheetCover").innerHTML = badgesHTML(b) + coverHTML(b);
+    var meta = "";
+    meta += '<li><b>المؤلف:</b>' + esc(b.author || "غير مذكور") + '</li>';
+    if (categoryName(b.category_id)) meta += '<li><b>التصنيف:</b>' + esc(categoryName(b.category_id)) + '</li>';
+    meta += '<li><b>السعر:</b>' + esc(priceLabel(b)) + '</li>';
+    meta += '<li><b>الحالة:</b>' + (b.is_published ? "منشور" : "غير منشور بعد") + '</li>';
+    $("bookSheetMeta").innerHTML = meta;
+    $("bookSheetDesc").textContent = b.description || "لا يوجد وصف لهذا الكتاب بعد.";
+
+    var actions = "";
+    if (b.signed_url) {
+      /* Baked signed link: a plain anchor, so reading/downloading works
+         immediately — including from a local file — with no signing fetch
+         for the browser to refuse or block as a pop-up. */
+      var dlUrl = b.signed_url + (b.signed_url.indexOf("?") === -1 ? "?" : "&") +
+        "download=" + encodeURIComponent((b.title || "book") + ".pdf");
+      actions += '<a class="btn btn-gold" href="' + esc(b.signed_url) + '" target="_blank" rel="noopener">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' +
+        'قراءة الكتاب PDF</a>' +
+        '<a class="btn btn-line" href="' + esc(dlUrl) + '" target="_blank" rel="noopener">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>' +
+        'تنزيل</a>';
+    } else if (b.file_path) {
+      actions += '<button type="button" class="btn btn-gold" id="readBtn">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' +
+        'قراءة الكتاب PDF</button>' +
+        '<button type="button" class="btn btn-line" id="downloadBtn">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>' +
+        'تنزيل</button>';
+    } else {
+      actions += '<p class="form-note" style="margin:0">ملف هذا الكتاب غير متاح بعد.</p>';
+    }
+    if (state.session) {
+      actions += '<button type="button" class="btn btn-brand" id="publishBtn">' +
+        (b.is_published ? "إلغاء النشر" : "نشر الكتاب الآن") + '</button>';
+    }
+    $("bookSheetActions").innerHTML = actions;
+
+    var readBtn = $("readBtn"), dlBtn = $("downloadBtn"), pubBtn = $("publishBtn");
+    if (readBtn) readBtn.addEventListener("click", function(){ openBookFile(b, false, readBtn); });
+    if (dlBtn) dlBtn.addEventListener("click", function(){ openBookFile(b, true, dlBtn); });
+    if (pubBtn) pubBtn.addEventListener("click", function(){ togglePublish(b, pubBtn); });
+    openOverlay("bookOverlay");
+  }
+
+  function signedFileUrl(path, fallbackUrl){
+    if (/^https?:\/\//i.test(path)) return Promise.resolve(path);
+    var clean = path.replace(/^\/+/, "");
+    if (clean.indexOf(BUCKET + "/") === 0) clean = clean.slice(BUCKET.length + 1);
+    var encoded = clean.split("/").map(encodeURIComponent).join("/");
+    return fetch(SUPABASE_URL + "/storage/v1/object/sign/" + BUCKET + "/" + encoded, {
+      method: "POST", headers: authHeaders(), body: JSON.stringify({ expiresIn: 3600 })
+    }).then(function(r){
+      return r.text().then(function(t){
+        if (r.ok) {
+          var j = JSON.parse(t);
+          if (j.signedURL) return SUPABASE_URL + "/storage/v1" + j.signedURL;
+          if (j.signedUrl) return j.signedUrl;
+        }
+        /* Signing refused: use the baked signed link for this published
+           book when there is one, else the public URL. */
+        return fallbackUrl || (SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + encoded);
+      });
+    }).catch(function(){
+      return fallbackUrl || (SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + encoded);
+    });
+  }
+
+  function openBookFile(b, download, btn){
+    var original = btn.innerHTML;
+    btn.disabled = true; btn.textContent = "جارٍ تجهيز الملف…";
+    signedFileUrl(b.file_path, b.signed_url).then(function(url){
+      btn.disabled = false; btn.innerHTML = original;
+      var finalUrl = download ? url + (url.indexOf("?") === -1 ? "?" : "&") + "download=" + encodeURIComponent((b.title || "book") + ".pdf") : url;
+      var a = document.createElement("a");
+      a.href = finalUrl; a.target = "_blank"; a.rel = "noopener";
+      if (download) a.download = (b.title || "book") + ".pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+    }).catch(function(){
+      btn.disabled = false; btn.innerHTML = original;
+      toast("تعذّر فتح ملف الكتاب. حاول مرة أخرى.", true);
+    });
+  }
+
+  function togglePublish(b, btn){
+    btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
+    fetch(SUPABASE_URL + "/rest/v1/books?id=eq." + encodeURIComponent(b.id), {
+      method: "PATCH",
+      headers: Object.assign(authHeaders(), { "Prefer": "return=representation" }),
+      body: JSON.stringify({ is_published: !b.is_published })
+    }).then(function(r){
+      return r.text().then(function(t){
+        if (!r.ok) throw new Error(apiErrorMessage(r.status, t));
+        var rows = [];
+        try { rows = JSON.parse(t); } catch(e){}
+        if (!rows.length) throw new Error("لم تسمح الصلاحيات بتعديل هذا الكتاب.");
+        b.is_published = rows[0].is_published;
+        toast(b.is_published ? "نُشر الكتاب وصار ظاهراً للقرّاء." : "أُلغي نشر الكتاب.");
+        closeOverlay($("bookOverlay"));
+        renderBooks();
+      });
+    }).catch(function(err){
+      btn.disabled = false;
+      btn.textContent = b.is_published ? "إلغاء النشر" : "نشر الكتاب الآن";
+      toast(friendlyError(err, "تعذّر الاتصال بالخادم."), true);
+    });
+  }
+
+  /* ================= Search ================= */
+  $("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    state.query = $("searchInput").value;
+    renderBooks();
+    document.querySelector("main").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("searchInput").addEventListener("input", function(e){
+    state.query = e.target.value;
+    renderBooks();
+  });
+
+  /* ================= Admin auth ================= */
+  function setAdminUI(){
+    var bar = $("adminBar");
+    if (state.session) {
+      bar.classList.add("show");
+      $("adminWho").textContent = "مرحباً، " + (state.session.user && state.session.user.email ? state.session.user.email : "أدمن");
+      $("loginOpenBtn").style.display = "none";
+    } else {
+      bar.classList.remove("show");
+      $("loginOpenBtn").style.display = "";
+    }
+  }
+  $("loginOpenBtn").addEventListener("click", function(){
+    $("loginError").className = "form-error";
+    $("loginOk").className = "form-ok";
+    openOverlay("loginOverlay");
+    setTimeout(function(){ $("loginEmail").focus(); }, 60);
+  });
+
+  $("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("loginEmail").value.trim();
+    var password = $("loginPassword").value;
+    var btn = $("loginSubmit"), errBox = $("loginError");
+    errBox.className = "form-error";
+    btn.disabled = true; btn.textContent = "جارٍ تسجيل الدخول…";
+    fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST", headers: authHeaders(),
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function(r){
+      return r.text().then(function(t){
+        if (!r.ok) throw new Error(apiErrorMessage(r.status, t));
+        var j = JSON.parse(t);
+        state.session = { access_token: j.access_token, user: j.user || { email: email } };
+        $("loginPassword").value = "";
+        closeOverlay($("loginOverlay"));
+        setAdminUI();
+        toast("تم تسجيل الدخول. أهلاً بك في مكتبتك.");
+        loadLibrary();
+      });
+    }).catch(function(err){
+      errBox.textContent = friendlyError(err, "تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.");
+      errBox.className = "form-error show";
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "تسجيل الدخول";
+    });
+  });
+
+  $("forgotBtn").addEventListener("click", function(){
+    var email = $("loginEmail").value.trim();
+    var errBox = $("loginError"), okBox = $("loginOk");
+    errBox.className = "form-error"; okBox.className = "form-ok";
+    if (!email) {
+      errBox.textContent = "اكتب بريد الأدمن أولاً ثم اضغط زر إعادة التعيين.";
+      errBox.className = "form-error show";
+      $("loginEmail").focus();
+      return;
+    }
+    var btn = $("forgotBtn");
+    btn.disabled = true; btn.textContent = "جارٍ إرسال الرابط…";
+    /* No redirect_to: Supabase uses the Site URL configured for the project,
+       which should point at this library page so the recovery hash lands here. */
+    fetch(SUPABASE_URL + "/auth/v1/recover", {
+      method: "POST", headers: authHeaders(), body: JSON.stringify({ email: email })
+    }).then(function(r){
+      return r.text().then(function(t){
+        if (!r.ok) throw new Error(apiErrorMessage(r.status, t));
+        okBox.textContent = "أُرسل رابط إعادة تعيين كلمة المرور إلى " + email + ". افتح الرابط من بريدك وستصل إلى صفحة وضع كلمة مرور جديدة هنا.";
+        okBox.className = "form-ok show";
+      });
+    }).catch(function(err){
+      errBox.textContent = friendlyError(err, "تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.");
+      errBox.className = "form-error show";
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "نسيت كلمة المرور؟ أرسل رابط إعادة التعيين";
+    });
+  });
+
+  $("logoutBtn").addEventListener("click", function(){
+    var token = state.session && state.session.access_token;
+    state.session = null;
+    setAdminUI();
+    toast("تم تسجيل الخروج.");
+    if (token) {
+      fetch(SUPABASE_URL + "/auth/v1/logout", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": "Bearer " + token, "Content-Type": "application/json" }
+      }).catch(function(){});
+    }
+    loadLibrary();
+  });
+
+  /* ================= Recovery link handling ================= */
+  function parseHash(){
+    var out = {};
+    var h = window.location.hash.replace(/^#/, "");
+    if (!h) return out;
+    h.split("&").forEach(function(pair){
+      var i = pair.indexOf("=");
+      if (i > 0) out[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " "));
+    });
+    return out;
+  }
+
+  var hash = parseHash();
+  var recoveryToken = null;
+  if (hash.type === "recovery" && hash.access_token) {
+    recoveryToken = hash.access_token;
+    $("appScreen").style.display = "none";
+    $("recoveryScreen").classList.add("show");
+    if (window.history && history.replaceState) history.replaceState(null, "", window.location.pathname + window.location.search);
+    setTimeout(function(){ $("newPassword").focus(); }, 60);
+  } else if (hash.error || hash.error_description) {
+    toast("رابط إعادة التعيين غير صالح أو منتهٍ. اطلب رابطاً جديداً من دخول الأدمن.", true);
+    if (window.history && history.replaceState) history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+
+  $("recoveryBack").addEventListener("click", function(){
+    $("recoveryScreen").classList.remove("show");
+    $("appScreen").style.display = "";
+    loadLibrary();
+  });
+
+  $("recoveryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pw = $("newPassword").value, confirm = $("confirmPassword").value;
+    var errBox = $("recoveryError"), okBox = $("recoveryOk"), btn = $("recoverySubmit");
+    errBox.className = "form-error"; okBox.className = "form-ok";
+    if (pw.length < 6) {
+      errBox.textContent = "كلمة المرور قصيرة؛ اجعلها ٦ أحرف على الأقل.";
+      errBox.className = "form-error show"; return;
+    }
+    if (pw !== confirm) {
+      errBox.textContent = "كلمتا المرور غير متطابقتين.";
+      errBox.className = "form-error show"; return;
+    }
+    if (!recoveryToken) {
+      errBox.textContent = "انتهت صلاحية رابط إعادة التعيين. اطلب رابطاً جديداً من دخول الأدمن.";
+      errBox.className = "form-error show"; return;
+    }
+    btn.disabled = true; btn.textContent = "جارٍ حفظ كلمة المرور…";
+    fetch(SUPABASE_URL + "/auth/v1/user", {
+      method: "PUT",
+      headers: { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": "Bearer " + recoveryToken, "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pw })
+    }).then(function(r){
+      return r.text().then(function(t){
+        if (!r.ok) throw new Error(apiErrorMessage(r.status, t));
+        var j = {};
+        try { j = JSON.parse(t); } catch(e2){}
+        recoveryToken = null;
+        $("newPassword").value = ""; $("confirmPassword").value = "";
+        okBox.textContent = "تم تغيير كلمة المرور بنجاح" + (j.email ? " لحساب " + j.email : "") + ". يمكنك الآن العودة إلى المكتبة وتسجيل الدخول بها.";
+        okBox.className = "form-ok show";
+        $("recoveryForm").style.display = "none";
+        $("recoveryIntro").textContent = "كلمة المرور الجديدة جاهزة.";
+      });
+    }).catch(function(err){
+      errBox.textContent = friendlyError(err, "تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.");
+      errBox.className = "form-error show";
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "حفظ كلمة المرور الجديدة";
+    });
+  });
+
+  /* ================= Boot ================= */
+  /* Paint the snapshot shelves first, synchronously; the live refresh
+     inside loadLibrary may only upgrade them, never blank them. */
+  renderAll();
+  if (!recoveryToken) loadLibrary();
+})();
+</script>
+</body>
+</html>
