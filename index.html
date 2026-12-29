@@ -7498,7 +7498,7 @@
     <section class="catalogue" aria-labelledby="catalogueTitle">
       <div class="section-head">
         <h2 id="catalogueTitle">فهرس المكتبة</h2>
-        <span class="count">312 كتاباً في 9 تصنيفات</span>
+        <span class="count" id="catalogueCount">312 كتاباً في 9 تصنيفات</span>
       </div>
       <p class="intro">تضم مكتبة أيمن للدارسين والباحثين كتباً تعليمية لجميع المراحل الدراسية وكتباً دينية إسلامية ومراجع للبحث العلمي والأكاديمي ودارسي الدراسات العليا، إلى جانب الأدب والروايات والتاريخ والعلوم والتقنية والتنمية البشرية وقصص الأطفال. تصفّح عناوين الكتب مصنّفة فيما يلي؛ الكتب الحرة تُقرأ وتُنزَّل بصيغة PDF مجاناً، أما الأعمال المحمية — ومنها رسائل وبحوث الدراسات العليا من الجامعات السودانية وجامعات العالم والمصادر المفتوحة وكتب مختارة من مكتبة نور ومصادر مشروعة أخرى كصفحات هنداوي وجوجل بوكس — فتُعرض برابط مصدرها فقط، دون نسخ ملفاتها، وتُقرأ من مصدرها.</p>
       <div class="catalogue-grid">
@@ -11927,6 +11927,8 @@
     var published = state.books.filter(function(b){ return b.is_published; }).length;
     $("statBooks").textContent = String(published);
     $("statCategories").textContent = String(state.categories.length);
+    var catalogueCount = $("catalogueCount");
+    if (catalogueCount) catalogueCount.textContent = published + " كتاباً في " + state.categories.length + " تصنيفات";
 
     if (state.loading) {
       $("booksCount").textContent = "";
